@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Boxes, ChevronDown,
-  CircleHelp, Command, Download, LayoutDashboard, MoreHorizontal,
+  CircleHelp, Download, LayoutDashboard, MoreHorizontal,
   Package, Plus, Search, Settings2, SlidersHorizontal, Sparkles,
   Tags, TrendingUp, Users, Warehouse, AlertTriangle, Menu, X
 } from 'lucide-react'
@@ -58,7 +59,7 @@ function App() {
   const lowStock = products.filter(product => product.stock > 0 && product.stock <= 10).length
   const outOfStock = products.filter(product => product.stock === 0).length
 
-  function addProduct(event: React.FormEvent<HTMLFormElement>) {
+  function addProduct(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const cleanName = newName.trim()
     const cleanSku = newSku.trim().toUpperCase()
@@ -159,7 +160,7 @@ function App() {
   )
 }
 
-function Metric({ title, value, change, note, icon, trend }: { title: string; value: string; change: string; note: string; icon: React.ReactNode; trend: 'up' | 'warning' | 'neutral' }) {
+function Metric({ title, value, change, note, icon, trend }: { title: string; value: string; change: string; note: string; icon: ReactNode; trend: 'up' | 'warning' | 'neutral' }) {
   return <div className="metric-card"><div className="metric-top"><span>{title}</span><div className="metric-icon">{icon}</div></div><div className="metric-value">{value}</div><div className={`metric-foot ${trend}`}>{trend === 'up' ? <ArrowUpRight size={14}/> : trend === 'warning' ? <AlertTriangle size={13}/> : <ArrowDownRight size={14}/>}<strong>{change}</strong><span>{note}</span></div></div>
 }
 
