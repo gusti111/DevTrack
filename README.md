@@ -6,7 +6,7 @@ CatalogOps is an original implementation inspired by common product-explorer and
 
 ## Project status
 
-**Foundation in progress.** This repository is being established with a working frontend shell and a documented path toward authenticated product and inventory workflows. Features are only marked complete when implemented and verified.
+**Prototype foundation published.** The repository currently contains a responsive React dashboard using local in-memory sample data, product search/filtering, and an add-product interaction. Supabase schema groundwork is included, but authentication, database-backed CRUD, stock transactions, and role enforcement are not implemented yet. Do not use this prototype for real inventory operations.
 
 ## Planned stack
 
